@@ -1,0 +1,47 @@
+name: queue-daily
+on:
+  schedule:
+    - cron: "30 9 * * *"   # 18:30 JST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN2 }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+      LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: Find today's queued post
+        id: q
+        run: python src/queue_post.py
+      - name: Post to Instagram
+        if: steps.q.outputs.skip != 'true'
+        run: python src/post.py "${{ steps.q.outputs.video_url }}" "${{ steps.q.outputs.script_path }}" "${{ steps.q.outputs.cover_url }}"
+      - name: Post to Facebook Page
+        if: steps.q.outputs.skip != 'true'
+        continue-on-error: true
+        run: python src/post_fb.py "${{ steps.q.outputs.video_url }}" "${{ steps.q.outputs.script_path }}"
+      - name: Save log
+        if: steps.q.outputs.skip != 'true'
+        run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          echo "$(date -u -d '+9 hours' +%F),${{ steps.q.outputs.script_path }}" >> data/queue_log.csv
+          git add data/queue_log.csv
+          git commit -m "queue log" || true
+          git pull --rebase || true
+          git push
+      - name: Notify failure
+        if: failure()
+        run: |
+          pip install -q requests
+          python src/notify.py ":rotating_light: queue-dailyでエラーが起きました。 ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
