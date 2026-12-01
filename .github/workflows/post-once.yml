@@ -11,6 +11,9 @@ on:
       post_at_jst:
         description: "投稿したい時刻 JST (例: 18:30)。空なら即投稿"
         default: ""
+      script_path:
+        description: "キャプション/ハッシュタグのJSONパス"
+        default: "data/custom_script_20261127.json"
 permissions:
   contents: read
 jobs:
@@ -38,10 +41,10 @@ jobs:
           echo "sleep seconds: $SLEEP"
           if [ "$SLEEP" -gt 0 ]; then sleep "$SLEEP"; fi
       - name: Post to Instagram
-        run: python src/post.py "${{ github.event.inputs.video_url }}" data/custom_script_20261127.json "${{ github.event.inputs.cover_url }}"
+        run: python src/post.py "${{ github.event.inputs.video_url }}" "${{ github.event.inputs.script_path }}" "${{ github.event.inputs.cover_url }}"
       - name: Post to Facebook Page
         continue-on-error: true
-        run: python src/post_fb.py "${{ github.event.inputs.video_url }}" data/custom_script_20261127.json
+        run: python src/post_fb.py "${{ github.event.inputs.video_url }}" "${{ github.event.inputs.script_path }}"
       - name: Notify failure
         if: failure()
         run: |
