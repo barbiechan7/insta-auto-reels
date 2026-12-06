@@ -52,5 +52,65 @@
   "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261202-20261210/2026-12-10_message.mp4",
   "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261202-20261210/2026-12-10_message_cover.jpg",
   "script_path": "data/custom_script_20261210.json"
+ },
+ {
+  "date": "2026-12-11",
+  "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-11_kaiun.mp4",
+  "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-11_kaiun_cover.jpg",
+  "script_path": "data/custom_script_20261211.json"
+ },
+ {
+  "date": "2026-12-12",
+  "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-12_unki.mp4",
+  "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-12_unki_cover.jpg",
+  "script_path": "data/custom_script_20261212.json"
+ },
+ {
+  "date": "2026-12-13",
+  "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-13_message.mp4",
+  "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-13_message_cover.jpg",
+  "script_path": "data/custom_script_20261213.json"
+ },
+ {
+  "date": "2026-12-14",
+  "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-14_kaiun.mp4",
+  "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-14_kaiun_cover.jpg",
+  "script_path": "data/custom_script_20261214.json"
+ },
+ {
+  "date": "2026-12-15",
+  "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-15_unki.mp4",
+  "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-15_unki_cover.jpg",
+  "script_path": "data/custom_script_20261215.json"
+ },
+ {
+  "date": "2026-12-16",
+  "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-16_message.mp4",
+  "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-16_message_cover.jpg",
+  "script_path": "data/custom_script_20261216.json"
+ },
+ {
+  "date": "2026-12-17",
+  "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-17_kaiun.mp4",
+  "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-17_kaiun_cover.jpg",
+  "script_path": "data/custom_script_20261217.json"
+ },
+ {
+  "date": "2026-12-18",
+  "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-18_unki.mp4",
+  "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-18_unki_cover.jpg",
+  "script_path": "data/custom_script_20261218.json"
+ },
+ {
+  "date": "2026-12-19",
+  "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-19_message.mp4",
+  "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-19_message_cover.jpg",
+  "script_path": "data/custom_script_20261219.json"
+ },
+ {
+  "date": "2026-12-20",
+  "video_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-20_kaiun.mp4",
+  "cover_url": "https://github.com/barbiechan7/insta-auto-reels/releases/download/queue-20261211-20261220/2026-12-20_kaiun_cover.jpg",
+  "script_path": "data/custom_script_20261220.json"
  }
 ]

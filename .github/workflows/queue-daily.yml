@@ -35,7 +35,7 @@ jobs:
         if: steps.q.outputs.skip != 'true'
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          echo "$(date -u -d '+9 hours' +%F),${{ steps.q.outputs.script_path }}" >> data/queue_log.csv
+          echo "${{ steps.q.outputs.post_date }},${{ steps.q.outputs.script_path }}" >> data/queue_log.csv
           git add data/queue_log.csv
           git commit -m "queue log" || true
           git pull --rebase || true
