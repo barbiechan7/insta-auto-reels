@@ -26,7 +26,7 @@ SUBTITLE_TEXT = {
 SUBTITLE_ORDER = ["kaiun", "unki", "message"]
 
 TITLE_A = ["【12/1〜12/13】", "赤い空歩く人の13日間"]
-TITLE_B = ["【12/14〜12/26】", "白い魔法使いの13日間"]
+TITLE_B = ["【12/14〜12/26】", "白い世界の橋渡しの13日間"]
 
 # (date, title_lines, [(label, [4lines]), x4])
 DAYS = [
