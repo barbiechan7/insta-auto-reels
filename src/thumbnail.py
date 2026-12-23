@@ -8,13 +8,24 @@ FONT = os.path.join(HERE, "..", "assets", "fonts", os.environ.get("THUMB_FONT", 
 GOLD, SHADOW = (144, 112, 24), (255, 232, 240)
 CENTER_Y, MAX_W = 955, 880   # 枠の内側に収まる幅
 
+def _is_hiragana(c):
+    return "\u3041" <= c <= "\u3096"
+
 def split_title(t):
-    """7文字以内は1行。それ以上は助詞などの切れ目で2行に分ける"""
+    """7文字以内は1行。それ以上は助詞などの切れ目で2行に分ける。
+    「負けない」「どんどん」のように、ひらがなの連なり(活用語尾や繰り返し語)の
+    途中で割れると読みにくいので、助詞の直後以外でひらがな→ひらがなの境目は避ける"""
     if len(t) <= 7: return [t]
     best = None
     for i in range(3, len(t) - 2):
         left, right = t[:i], t[i:]
-        score = abs(len(left) - len(right)) + (0 if left[-1] in "にがをはでとの" else 2)
+        if left[-1] in "にがをはでとの":
+            penalty = 0
+        elif _is_hiragana(left[-1]) and _is_hiragana(right[0]):
+            penalty = 6
+        else:
+            penalty = 2
+        score = abs(len(left) - len(right)) + penalty
         if best is None or score < best[0]: best = (score, [left, right])
     return best[1]
 
