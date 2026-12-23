@@ -1,0 +1,26 @@
+name: refresh-ig-token
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # 毎週月曜 12:00 JST(60日の期限よりずっと手前で、繰り返し延長する)
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+      GH_REPO: ${{ github.repository }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+      LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - run: python src/refresh_ig_token.py
+      - name: Notify failure to Slack/LINE
+        if: failure()
+        run: python src/notify.py ":rotating_light: Instagramトークンの自動延長に失敗しました。手動での再発行が必要です。 ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
