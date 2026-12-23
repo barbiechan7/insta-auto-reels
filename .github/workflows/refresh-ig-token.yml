@@ -2,7 +2,7 @@ name: refresh-ig-token
 on:
   schedule:
     - cron: "0 3 * * 1"   # 毎週月曜 12:00 JST(60日の期限よりずっと手前で、繰り返し延長する)
-  workflow_dispatch: {}
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
