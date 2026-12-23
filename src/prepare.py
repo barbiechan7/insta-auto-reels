@@ -1,6 +1,9 @@
-"""今回の投稿の台本を用意する(1日2本: 昼 12:00-13:00 / 夜 20:00-21:00)。
-queue/日付-noon.json・日付-eve.json があればそれを使い、なければClaude APIで生成。
-投稿時刻は、枠の中から1分単位でランダムに決める(日付と枠から決まるので、同じ回で再実行しても同じ時刻)。"""
+"""今回の投稿の台本を用意する(1日1本・夜)。
+queue/日付-eve.json があればそれを使い、なければClaude APIで生成。
+投稿時刻(表示用)は、枠の中から1分単位でランダムに決める(日付と枠から決まるので、同じ回で再実行しても同じ時刻)。
+自動実行は1日1回・18:30 JST頃のcronで動く(due_slotは「今日まだ投稿していないか」だけを見る。
+GitHubのcronは数十分〜数時間遅れることがあるが、密な分刻みcronと違って1日1回のcronは
+日付を跨ぐほどは遅れないという前提。17時より前に発火した場合のみ、時間帯の前なのでスキップする)。"""
 import datetime, json, os, random, shutil, sys
 from zoneinfo import ZoneInfo
 import generate
@@ -8,10 +11,9 @@ import generate
 HOURS = {"eve": 18}   # 1日1本。夜の18:00〜19:59のあいだの、1分単位のランダムな時刻に投稿する(以前は昼+夜の2本)
 
 def due_slot(now, today, hist):
-    """15分ごとの確認で呼ばれる。今日まだ1本も投稿していなくて、時刻が来ていれば、その枠を返す。"""
+    """1日1回のcronで呼ばれる。今日まだ1本も投稿していなくて、夜の時間帯に入っていれば、その枠を返す。"""
     if any(h.get("date") == today.isoformat() for h in hist): return None   # 1日1本: 今日すでに投稿済み
-    h, m = map(int, random_time(today, "eve").split(":"))
-    return "eve" if now >= now.replace(hour=h, minute=m, second=0, microsecond=0) else None
+    return "eve" if now.hour >= 17 else None   # 17時より前の発火は時間帯の前なのでスキップ
 
 def current_slot(now, today=None, hist=None):
     if os.environ.get("SLOT") in HOURS: return os.environ["SLOT"]            # 手動実行で枠を指定
@@ -44,11 +46,6 @@ def main(out):
         generate.main(out)
     s = json.load(open(out, encoding="utf-8"))
     s["post_time"] = random_time(today, slot)
-    # 自動実行が大幅に遅れて、枠の終わりを過ぎてしまった場合は投稿しない(手動実行は常に投稿)
-    h, m = map(int, s["post_time"].split(":"))
-    late = (now - now.replace(hour=h, minute=m, second=0, microsecond=0)).total_seconds() / 60
-    if (os.environ.get("EVENT_NAME") == "schedule" or os.environ.get("POLL") == "true") and late > 300:   # 5時間以上遅れたら、次の枠と重なるのでスキップ
-        print(f"skip: {late:.0f} min after post time"); set_output("skip", "true"); return
     s["slot"] = slot
     json.dump(s, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # 投稿の記録(history.json)は、投稿が成功したあとにワークフローで書く(失敗した枠を再試行できるようにする)
