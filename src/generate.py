@@ -31,7 +31,7 @@ def main(out):
 形式: {{"theme":"","ranks":[{{"days":"","lines":["",""]}}],"caption":"","hashtags":[]}}"""
     msg = anthropic.Anthropic().messages.create(
         model="claude-sonnet-5-5", max_tokens=1500, messages=[{"role": "user", "content": prompt}])
-    txt = msg.content[0].text
+    txt = next(b.text for b in msg.content if b.type == "text")
     s = json.loads(txt[txt.index("{"):txt.rindex("}")+1])
     assert len(s["ranks"]) == 5 and all(len(r["lines"]) == 2 for r in s["ranks"])
     json.dump(s, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
